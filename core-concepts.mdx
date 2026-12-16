@@ -1,7 +1,7 @@
 ---
 title: "Core concepts"
-description: "Understand the key building blocks of Script.it: workspaces, scripts, blocks, sessions, triggers, integrations, the agent, Agents in scripts, channels, permissions, and credits."
-keywords: ["core concepts", "workspaces", "scripts", "blocks", "sessions", "triggers", "integrations", "credits", "agent", "Agents", "channels", "permission profiles", "governance"]
+description: "Understand the key building blocks of Script.it: workspaces, scripts, blocks, apps, sessions, triggers, integrations, the agent, Agents in scripts, channels, permissions, and credits."
+keywords: ["core concepts", "workspaces", "scripts", "blocks", "apps", "sessions", "triggers", "integrations", "credits", "agent", "Agents", "channels", "permission profiles", "governance"]
 ---
 
 Before you start building on Script.it, it helps to understand the key ideas behind how the platform works. This page explains each core concept in plain terms — no technical background required.
@@ -40,6 +40,14 @@ Assets are files stored with a script. They persist across sessions and travel w
 Use assets for templates, seed data, configuration, reference files, and small state files that a script should remember between runs. Files produced during a run are different: they belong to that session's `data_files/` folder and do not automatically become script assets.
 
 See [Assets](/scripts/assets) for examples, including how to use assets as persistent script memory.
+
+## Apps
+
+An app is a page in front of your scripts. Its buttons run a script or one of its blocks, and the page shows the results as tables, charts, or forms. Ask the agent for one, and it builds the page.
+
+Apps live in a workspace beside the scripts they run, so your team can use a script without opening it. Each person's runs use their own connected integrations. Apps open in Script.it, and inside ChatGPT and Claude through the Script.it connector.
+
+See [Apps](/scripts/apps).
 
 ## Sessions
 

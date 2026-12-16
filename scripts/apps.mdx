@@ -1,0 +1,98 @@
+---
+title: "Apps"
+description: "Put a page in front of your scripts: buttons that run them, and their results as tables, charts, and forms. Apps open in Script.it and inside ChatGPT and Claude."
+keywords: ["apps", "Script apps", ".app.html", "dashboard", "form", "UI", "MCP Apps", "ChatGPT", "Claude", "Library", "Script.it"]
+---
+
+An app is a page in front of your scripts. Its buttons run a script, or one block of it, and the page shows what came back: a table of leads, a chart, a form to fill in. People who use an app don't need to open the script, read its blocks, or set its inputs.
+
+You don't write the page yourself. You ask the agent for one, and it builds the page and the blocks behind it.
+
+The same app opens in two places:
+
+- **In Script.it**, in the pane beside the chat.
+- **In ChatGPT and Claude**, inside the conversation, through the [Script.it connector](/channels/ai-assistants).
+
+## Make an app
+
+Describe the page you want in a session:
+
+> Make an app for my weekly leads script: a Fetch leads button, and a table of this week's leads with their scores.
+
+The agent writes the page and any blocks it needs to run. It previews the page as Script.it shows it, at a phone's width and a desktop's, and fixes anything that doesn't load. Then it links the app in its reply. Click the link to open it.
+
+To change an app, tell the agent what to change, as you would for a script.
+
+### Start from a page you already have
+
+You can turn an existing HTML page into an app, such as one another AI assistant made for you. Paste the whole page into the chat and ask the agent to make it an app. The agent saves it as it is and changes only what doesn't work in Script.it. It tells you each change it made.
+
+## Find and open apps
+
+Apps live in your workspaces, beside the scripts they run. In the sidebar, open **Library**. Each app shows with an app icon, in the folder it's in. To see only apps, click the filter button (**Filter the library**) and choose **Apps**.
+
+Click an app to open it in the pane. You can also open an app from its file chip in the chat.
+
+## What happens when you use an app
+
+An app works as the person who opened it. When you click one of its buttons, the script runs as yours: in your sandbox, with your connected integrations, and on your account's credits. It's the same as clicking **Run** on the script.
+
+The first time an app runs something, it opens a session for its runs. The session is named after the app, tagged `app`, and filed in **Done**, so it stays out of your open sessions. Later runs go to the same session, each time you open the app. To find an app's runs, filter your sessions by the `app` tag. See [Managing sessions](/sessions/managing).
+
+An app that only shows saved results opens no session.
+
+Apps read, and scripts write. When a button changes something, such as updating a record in your CRM, the app runs a block that makes the change. Then it shows the result.
+
+## Share an app with your team
+
+An app belongs to its workspace, like a script. Everyone who can open the workspace can use its apps, including members with **Can view**.
+
+When a teammate uses an app, it runs as them, with their own connected integrations. It's the same as running a teammate's script.
+
+When someone edits an app, the change reaches everyone the next time they open it.
+
+## Use apps in ChatGPT and Claude
+
+Once you've [added Script.it to ChatGPT or Claude](/channels/ai-assistants#connect-an-assistant), your apps come with it. Ask for one by name:
+
+> Open my Leads app from Script.it.
+
+The assistant shows the app in the conversation. Its buttons work as they do in Script.it, and its runs are yours.
+
+- The assistant lists the apps in every workspace of the account it works in. If you [switch accounts](/channels/ai-assistants#which-account-and-credits-it-uses), it lists that account's apps.
+- An app needs an assistant that shows interactive MCP apps, as ChatGPT and Claude do. Other assistants can still run your scripts, without the page.
+- The assistant reads your apps when it loads Script.it's tools. If an app you just made doesn't appear, refresh the Script.it connector in the assistant's settings.
+
+## Link to a place in an app
+
+An app can keep where you are in it, such as the record you opened, in Script.it's address. Reload the page or send the link to a teammate, and the app opens at the same place. **Back** and **Forward** move between the places you opened.
+
+A script can link to a place in an app too. For example, a Slack message about one lead can link to that lead in your Leads app. Ask the agent for either when it builds the app.
+
+## What an app can do
+
+An app acts for the person who opens it. It can do everything the [Script.it connector](/channels/ai-assistants#what-the-assistant-can-do) can: run scripts and commands in your sandbox, and read files in your workspaces. Treat opening an app like running a script.
+
+- **A workspace's editors decide what its apps do.** An app they write runs for everyone who opens it, as their scripts do.
+- **Any file named `*.app.html` opens as an app**, wherever it is, Session Files included. Don't open one you got from someone you don't trust, such as an email attachment a script saved.
+- **An app gets its data through Script.it.** It can load scripts, styles, and images from `https://` addresses it names. It can't call other websites itself. To bring in outside data, it runs a script that fetches it.
+- **Links to other sites open in a new tab.**
+
+## For developers
+
+An app is one HTML5 document that follows [MCP Apps](https://github.com/modelcontextprotocol/ext-apps), the Model Context Protocol's standard for interactive pages. Script.it, ChatGPT, and Claude each host MCP Apps, so the same page runs in all of them unchanged.
+
+The page calls the Script.it MCP server's own tools through its host. It holds no credentials. The host sends each call as the person who opened the page.
+
+| Tool | What a page uses it for |
+|---|---|
+| `start_session` | Opens the session for its runs, on its first run. The page's own path is the session's `key`, so every later open continues it. |
+| `run_script` | Runs a saved script with `inputs`, or one block of it with `block`. Waits up to 30 seconds for the run. |
+| `get_run_status` | Follows a run that's still going. |
+| `read_file` | Reads a file, or lists a folder, in a workspace. |
+
+The file is named `<name>.app.html`, and the app's name is the file name without `.app.html`. It usually sits in a folder of its own beside the scripts it runs. The page loads scripts, styles, and media from the `https://` origins its markup names, and connects to no other site.
+
+<Note>
+  An app is a page you build. The services your scripts connect to, such as Slack or Gmail, are [integrations](/integrations/overview).
+</Note>
