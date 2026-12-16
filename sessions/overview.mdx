@@ -1,7 +1,7 @@
 ---
 title: "Sessions"
 description: "A session is one conversation with your Script.it agent. Learn what a session holds, where sessions come from, and how they relate to scripts."
-keywords: ["sessions", "AI agent", "chat", "session files", "conversation", "sub-sessions", "model", "permission profile"]
+keywords: ["sessions", "AI agent", "chat", "session files", "conversation", "sub-sessions", "model", "permission profile", "workspace sessions", "organization sessions"]
 ---
 
 A session is one conversation with your Script.it agent. In a session you ask the agent to build a script, run it, explain a result, or fix a failure, and you watch it work. The agent keeps the context of the whole conversation, so you can iterate without repeating yourself.
@@ -37,9 +37,11 @@ A new session stays a draft until you send its first message, so opening one and
 
 Work that a session starts can get its own **sub-session**, listed under the session that started it: an Agent a script runs, a subagent the agent hands work to, or a script run that continues after a wait. See [Managing sessions](/sessions/managing#sub-sessions).
 
-## Your sessions are yours
+## Private and shared sessions
 
-Sessions belong to you and to the account you're working in. Switching between your **Personal** account and an organization shows that account's sessions. Teammates in a shared workspace see the scripts you change, not your sessions. The exception is a session you choose to include when you publish a script. See [Publishing](/scripts/publishing).
+Your sessions belong to you and to the account you're working in. Switching between your **Personal** account and an organization shows that account's sessions. Teammates in a shared workspace see the scripts you change, not your sessions. The exception is a session you choose to include when you publish a script. See [Publishing](/scripts/publishing).
+
+In a company organization, a shared workspace can also have **workspace sessions**, which its editors share, and the organization can have **organization sessions**. Everyone who works there writes to the same agent, and each message shows who wrote it. See [Workspace and organization sessions](/sessions/shared-sessions).
 
 ## Picking up where you left off
 
@@ -61,5 +63,8 @@ If your environment is asleep when you come back, a session you opened recently 
   </Card>
   <Card title="Session files" icon="folder-open" href="/sessions/files">
     Browse, upload, preview, and download a session's files.
+  </Card>
+  <Card title="Workspace and organization sessions" icon="users" href="/sessions/shared-sessions">
+    Work with your team in sessions that belong to a workspace or the organization.
   </Card>
 </CardGroup>

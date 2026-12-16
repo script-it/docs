@@ -58,7 +58,9 @@ These are the permissions you see in **Settings → Organization**, grouped as t
 | **Publish scripts publicly** | Put a script on a public link that needs no sign-in. See [Publishing](/scripts/publishing). | ✓ | ✓ | ✓ | ✓ |
 | **Use third-party agents** | Drive your sandbox from a third-party agent — the `scriptit` CLI, or an AI assistant such as ChatGPT or Claude. See [CLI](/developers/cli) and [AI assistants](/channels/ai-assistants). | ✓ | ✓ | ✓ | ✓ |
 | **Create and edit triggers** | Create, change, and turn on triggers. | ✓ | ✓ | ✓ | ✓ |
-| **Hide the Scripts tab** | A requirement, not a permission. See [Requirements](#requirements). | — | — | — | — |
+| **Work in organization sessions** | Start and write in the organization's own sessions, turn on triggers that run as the organization, and connect integrations for it. They need every permission those sessions have. See [Organization sessions](/sessions/shared-sessions#organization-sessions). | ✓ | ✓ | — | — |
+| **Watch organization sessions** | See the organization's own sessions live, with their history and files, and the organization's triggers and their runs. | ✓ | ✓ | — | — |
+| **Hide the Library tab** | A requirement, not a permission. See [Requirements](#requirements). | — | — | — | — |
 
 ### Usage and billing
 
@@ -117,7 +119,7 @@ One rule decides who can change what: **you can only hand out what you hold, and
 Two entries in the editor bind a member instead of empowering them:
 
 - **Must use two-factor authentication.** The member signs in with an authenticator app. Until they set one up, they're asked to before they can continue, whichever account they have open. See [Two-factor authentication](/account/security#two-factor-authentication).
-- **Hide the Scripts tab.** The member's sidebar lists sessions only. They keep their scripts and the ones shared with them, and the agent still uses them.
+- **Hide the Library tab.** The member's sidebar lists sessions only. They keep their scripts, skills, and apps and the ones shared with them, and the agent still uses them.
 
 No role has a requirement by default. Anyone with **Manage members** can set one on a role or on a member they can manage. Requirements never apply to the Owner.
 

@@ -74,6 +74,7 @@
           "sessions/chat",
           "sessions/models",
           "sessions/managing",
+          "sessions/shared-sessions",
           "sessions/files"
         ]
       },

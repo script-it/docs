@@ -17,6 +17,8 @@ Workspaces have two roles:
 
 Workspaces also control which scripts are visible to which people. You can keep personal scripts in your private workspace and create team workspaces when you want others to use or maintain the same automations.
 
+In a company organization, a shared workspace can also hold the team's own sessions, triggers, and connections. See [Workspace and organization sessions](/sessions/shared-sessions).
+
 ## Scripts
 
 A script is an automation workflow. It defines a sequence of steps to carry out, what each step does, and in what order. Scripts are stored in a workspace and can be run manually, on a schedule, or triggered by an external event.
@@ -59,6 +61,8 @@ Think of a session as the working context for a particular task. You can use it 
 
 Each session uses a model you can choose, such as **Auto**, **Fast**, or a specific model. See [Models](/sessions/models). To find, organize, or clean up sessions, see [Managing sessions](/sessions/managing).
 
+Your sessions are private. A **workspace session** is shared instead: every editor of its workspace writes to the same agent, each message shows who wrote it, and readers can be allowed to watch. It works as the workspace, with the workspace's connections. An **organization session** does the same for the whole company. See [Workspace and organization sessions](/sessions/shared-sessions).
+
 ## Triggers
 
 A trigger is a rule that runs a script automatically in response to something happening. Instead of clicking **Run** manually, triggers let your automations take care of themselves.
@@ -70,7 +74,7 @@ A trigger can watch for:
 - **A webhook** — a request sent to a unique URL that Script.it provides, from a service that supports webhooks or from a form on your own website.
 - **Anything else** — if none of those fit, the agent can build a custom trigger for you.
 
-A trigger is saved as part of its script, so it travels with the script when you share, export, or import it. Because triggers run using a person's own connected accounts, a shared script's triggers appear switched off for your teammates until each of them enables their own copy.
+A trigger is saved as part of its script, so it travels with the script when you share, export, or import it. Because triggers run using a person's own connected accounts, a shared script's triggers appear switched off for your teammates until each of them enables their own copy. In a workspace with [workspace sessions](/sessions/shared-sessions#triggers-in-a-shared-workspace), an editor can turn a trigger on for the whole workspace instead, so it runs once, as the workspace.
 
 See [Triggers](/triggers/overview) for setup instructions.
 
