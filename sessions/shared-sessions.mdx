@@ -1,0 +1,118 @@
+---
+title: "Workspace and organization sessions"
+description: "Work with your team in sessions that belong to a shared workspace or to the whole organization. Everyone who works there writes to the same agent, and readers can watch live."
+keywords: ["workspace sessions", "organization sessions", "shared sessions", "collaboration", "team chat", "service account", "Readers see sessions", "move session", "shared triggers", "Script.it"]
+---
+
+Your own sessions are private: only you see them. A **workspace session** belongs to a shared workspace instead. Every editor of the workspace sees it and can write in it, so your team works with the agent together and picks up where a teammate left off. An **organization session** does the same for work that belongs to the whole company, such as a support mailbox or the company's Slack bot.
+
+<Note>
+  Workspace and organization sessions are turned on per organization, for company accounts. Contact [support@script.it](mailto:support@script.it) to turn them on.
+</Note>
+
+## Private and shared sessions
+
+| | Private sessions | Workspace sessions | Organization sessions |
+|---|---|---|---|
+| Who sees them | Only you | The workspace's editors, and its readers when **Readers see sessions** is on | Members with **Watch organization sessions** or **Work in organization sessions** |
+| Who writes in them | You | The workspace's editors | Members with **Work in organization sessions** |
+| Whose connections they use | Yours | The workspace's, and those shared with the workspace | The organization's, and those shared with the organization |
+| Which workspaces they reach | Every workspace you can open | Their own workspace | Every workspace shared with the whole organization |
+
+## How a shared session works
+
+A shared session works as its workspace, not as the person who writes in it. Its scripts run with the workspace's connections, and its triggers belong to the workspace. When someone leaves the team, the workspace's sessions, triggers, and connections keep working.
+
+Behind each workspace's sessions is a **service account**: an account of the organization that nobody signs in as. It has its own environment, connections, triggers, and [Agent Email](/channels/email) address. Script.it creates it the first time someone uses the workspace this way: starts a session in it, moves a session into it, turns on a trigger for it, or connects an integration for it. The organization's sessions have a service account of their own.
+
+Everyone writes in the same conversation:
+
+- **Each message shows who wrote it.** Yours sit on the right under **You**. A teammate's sit on the left under their name, in a color that stays theirs in every session.
+- **The header shows the session is shared.** It reads **Shared ·** and the workspace's name, and shows the people who wrote in it.
+- **Anyone can steer the agent.** A message sent while the agent works joins that work, whoever wrote it.
+- **Read state is yours.** A session gets an unread dot when someone else writes in it.
+- **Organizing is shared.** Pinning, **Done**, tags, and custom groups belong to the session, so everyone sees the same list.
+
+## Find shared sessions
+
+The sidebar is organized by workspace. The bar at its top names the workspace you're in. Click it to see the list: **Private** first, then each shared workspace you belong to, then the organization, if you can watch its sessions. Each one has its own **Sessions** and **Library** tabs.
+
+- **Private** holds your own sessions, in every workspace you can open.
+- **A shared workspace** holds its workspace sessions, and its scripts and apps in **Library**.
+- **The organization** holds the organization sessions.
+
+Going into a workspace keeps the screen you're on and the message you were typing.
+
+## Start a shared session
+
+Go into the workspace and click **New session**. From anywhere else, open the **New session** button's menu and choose **Shared session in** followed by the workspace's name. Each entry says who will see the session.
+
+In a workspace nobody has started yet, the **Sessions** tab offers **Start a shared session**. The first session sets up the workspace's environment. You can write while it starts, and your message sends once it's ready.
+
+## Let readers watch
+
+A workspace's readers don't see its sessions by default. To let them watch, an editor opens the workspace's menu in the sidebar and turns on **Readers see sessions**.
+
+Readers then see every session live, with its history and files. In place of the message box, they see **Readers watch workspace sessions**.
+
+Someone whose organization permissions are narrower than the workspace's sessions also watches instead of writing. An Admin can narrow the workspace's service account to match. See [Manage service accounts](#manage-service-accounts).
+
+## Move a private session into a workspace
+
+To hand a conversation to your team, open your private session's **⋯** menu, choose **Move to**, and pick the workspace. You can also drag the session onto the workspace's row.
+
+Script.it asks first. Once you confirm:
+
+- Everyone who sees the workspace's sessions sees the session's whole history.
+- From its next message, the session works as the workspace, with the workspace's connections.
+- The messages you wrote before the move still show you as their author.
+
+If the agent is still working in the session, the move waits for it to finish. The row reads **Waiting to move to** and the workspace's name, and **Cancel move** stops it.
+
+Moves go one way: from your private sessions into a workspace or the organization.
+
+## Triggers in a shared workspace
+
+In a shared workspace, turning on one of its scripts' triggers turns it on for the workspace. It runs as the workspace, with the workspace's connections, and keeps running when the person who turned it on leaves. The sessions it starts land in the workspace's **Triggered** group, where everyone who sees the workspace's sessions finds them.
+
+The trigger's menu names whose it is: **Enable for** and the workspace's name, or **Enable for me** for a copy that runs as you. A trigger that's on for both runs twice, so Script.it asks first. Turning it on for the workspace turns your own copy off.
+
+See [Managing triggers](/triggers/managing).
+
+## Connections for a workspace
+
+A workspace can have connections of its own, such as a shared mailbox, a team Slack app, or a CRM integration user. Connected once, they're used by every session and trigger of the workspace.
+
+To connect one, choose the workspace in the account switcher, where it's listed with **Workspace sessions** under its name. **Settings → Integrations** then shows and connects the workspace's integrations. When a workspace session needs an integration the workspace hasn't connected, its connect link opens the same screen.
+
+Connections people share with the workspace, or with the organization, reach its sessions too. See [Connect integrations](/integrations/connecting).
+
+## Email a workspace
+
+Each service account has its own [Agent Email](/channels/email) address, named after its workspace or organization. People who can write in its sessions can email it from their own address, and the agent replies to whoever wrote.
+
+## Organization sessions
+
+Organization sessions work the same way, for work that crosses teams. Two permissions decide who takes part:
+
+- **Work in organization sessions**: start and write in them, turn on triggers that run as the organization, and connect integrations for it.
+- **Watch organization sessions**: see them live, with their history and files, and the organization's triggers and their runs.
+
+Owners and Admins hold both by default. Give them to other roles or members in **Settings → Organization**. See [Roles and permissions](/governance/roles-and-permissions).
+
+An organization session reaches every workspace shared with the whole organization, and the connections and custom integrations shared with the organization.
+
+## Manage service accounts
+
+Owners and Admins find every service account in **Settings → Organization**, under **Service accounts**. Each row carries a badge naming what it belongs to, such as **Workspace sessions · Support** or **Organization sessions**, and says who set it up.
+
+- **Role and permissions.** A service account holds the **Member** role, or a narrower role built on it. Change its role, permissions, and usage cap as you would a member's.
+- **Usage.** The organization pays for shared sessions. The usage report lists each service account as its own row.
+- **Email notices.** Failed-trigger and expiring-connection emails for a workspace go to its editors invited by name. The organization's go to members with **Work in organization sessions**. With nobody there, they go to members with **Manage members**.
+- **Deleting.** **Delete** removes the service account's sessions, triggers, connections, and environment for good. The workspace and its scripts stay, and the next shared session someone starts sets up a new service account. Deleting a workspace deletes its service account too.
+
+A workspace with a service account can't move to another organization. Delete its service account first. See [Move a workspace](/governance/admin-oversight#move-a-workspace-to-another-account).
+
+## From ChatGPT, Claude, and other assistants
+
+An [AI assistant connected to Script.it](/channels/ai-assistants) can work in a workspace's or the organization's sessions too. Ask it to switch to that workspace. The sessions it starts there appear in the workspace's list, and its messages show you as their author.
