@@ -31,7 +31,7 @@ Two connections leave your network, both opened from your side. The **control co
 
 Because the agent is already inside your perimeter, private endpoints work with no allowlists and no tunnel to maintain. Internal hostnames resolve the way they do anywhere else on that machine.
 
-Once the relay is online, every sandbox in the organization moves onto it. A stopped sandbox moves right away. A running one moves once it's idle.
+Once the relay is online and **Run sandboxes on this relay** is on, every sandbox in the organization moves onto it. A stopped sandbox moves right away. A running one moves once it's idle.
 
 ## What runs where
 
@@ -78,7 +78,7 @@ import os, psycopg2
 conn = psycopg2.connect(os.environ["INTERNAL_DB_URL"])
 ```
 
-Values are read when a sandbox starts. After you change them, go to **Settings → Organization → Self-hosted sandboxes** and click **Apply** under **Environment variables**. Each sandbox restarts with the new values once it's idle.
+Values are read when a sandbox starts. After you change them, go to **Settings → Organization → Relay** and click **Apply** under **Environment variables**. Each sandbox restarts with the new values once it's idle.
 
 <Warning>
   Anything you inject is readable by the agent working in that sandbox, and agents send what they read to the model provider in order to reason about it. Give the relay credentials scoped to what your automations actually need, such as a read-only role on a specific database, rather than broad access.
@@ -86,11 +86,9 @@ Values are read when a sandbox starts. After you change them, go to **Settings �
 
 ## Connected integrations
 
-Integrations you connect through Script.it, such as GitHub, Slack, and Salesforce, are called **by Script.it**, from Script.it's infrastructure, using the credentials you connected. That doesn't change when you run a relay.
+Integrations you connect through Script.it, such as GitHub, Slack, and Salesforce, are called **by Script.it** by default, from Script.it's infrastructure, using the credentials you connected.
 
-Only requests a script makes itself travel directly from your machine.
-
-This has one practical consequence worth planning around: **an internal API can't be added as a connected integration**, because Script.it would be the one calling it and can't reach your network. Reach internal services by calling them directly from your script, with credentials from the section above.
+The relay can send an integration's requests from your machine instead, for the integrations you choose. An internal API can then be a connected integration like any other, and its credentials can stay on the machine. See [Call internal APIs through your relay](/integrations/relay-integrations).
 
 ## What you need
 
@@ -102,11 +100,11 @@ This has one practical consequence worth planning around: **an internal API can'
 ## Install the relay
 
 <Steps>
-  <Step title="Open Self-hosted sandboxes">
-    Go to **Settings → Organization** and expand **Self-hosted sandboxes**.
+  <Step title="Open Relay">
+    Go to **Settings → Organization** and expand **Relay**.
   </Step>
   <Step title="Add the relay">
-    Enter a **Relay name** and click **Add relay**. Script.it shows an install command.
+    Enter a **Relay name**. Under **What should this relay do?**, check **Run sandboxes on this relay**, then click **Add relay**. Script.it shows an install command.
   </Step>
   <Step title="Run the install command on your machine">
     Click **Copy** and run the command on the Linux machine. It works once, for the next 60 minutes. If it expires, click **New install command**.
@@ -120,9 +118,10 @@ This has one practical consequence worth planning around: **an internal API can'
 
 ## Manage the relay
 
-**Settings → Organization → Self-hosted sandboxes** shows:
+**Settings → Organization → Relay** shows:
 
 - Whether the relay is online, and when it went offline if it isn't.
+- **Sandboxes**: on or off. Turning it off moves each sandbox to Script.it with its files and sessions. A sandbox that can't move yet keeps working on the machine until it can.
 - The machine: CPUs and memory, how many more sandboxes fit, free disk, Docker version, relay version, and what each sandbox gets.
 - **Sandboxes on this machine**, with each member's sandbox and whether it's running.
 - **Environment variables**: the names the relay found, and **Apply** to restart sandboxes with new values.
@@ -130,7 +129,7 @@ This has one practical consequence worth planning around: **an internal API can'
 
 When a new sandbox version is available, you see **Update available**. Running sandboxes stay on their current version until you click **Update**. The machine downloads the new version, then each sandbox moves to it once it's idle. Files and sessions stay. The relay has to be online to update.
 
-To stop using the relay, click **Remove relay**. Each sandbox moves back to Script.it once it's idle, then the relay is removed. A sandbox that can't move keeps its data on the machine and starts on Script.it from its latest backup.
+To stop using the relay, click **Remove relay**. If integrations send their requests from it, set each one to **Script.it cloud** first. Each sandbox moves back to Script.it once it's idle, then the relay is removed. A sandbox that can't move keeps its data on the machine and starts on Script.it from its latest backup.
 
 ## When you need full on-premise
 
