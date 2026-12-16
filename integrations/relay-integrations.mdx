@@ -1,0 +1,252 @@
+---
+title: "Call internal APIs through your relay"
+description: "Send an integration's requests from a relay in your own network, so scripts and agents can call internal APIs, identity providers, and MCP servers that aren't reachable from the internet."
+keywords: ["relay", "relay integrations", "internal API", "private network", "VPC", "on-premise", "Jira Data Center", "MCP", "OAuth", "custom integration", "Script.it"]
+hidden: true
+noindex: true
+---
+
+Script.it's integrations call APIs from Script.it's infrastructure. That works for public services, but not for the systems you keep inside your network: a Jira Data Center behind the firewall, an inventory service in your VPC, an MCP server on the company network.
+
+A **relay** can send those requests for you. You install it on a machine in your network, then choose which integrations send their requests from it. Scripts and agents call those integrations the same way they call any other.
+
+<Note>
+  Relay integrations are turned on per account on request, for company and Personal accounts alike. Contact [support@script.it](mailto:support@script.it) to turn them on.
+</Note>
+
+## How it works
+
+The relay runs on a Linux machine in your network. It opens one connection **outward** to Script.it and keeps it open. You add no firewall rules, no public IP, and no VPN peering.
+
+Each integration has a **Send requests from** setting: **Script.it cloud**, or your relay. When a script calls an integration that names your relay:
+
+1. Script.it checks the call the way it checks every integration call: who is calling, which connection they may use, and the integration's [permission policy](/governance/integration-policies).
+2. Script.it hands the request to the relay, with a one-time authorization for that request alone.
+3. The relay adds the credentials and sends the request from your machine.
+4. The answer comes back to the script.
+
+A relay can also [run your organization's sandboxes](/self-hosted-compute). A script in a sandbox on the relay calls a relay integration straight from the machine. Script.it authorizes the call and records its outcome, and the request and the answer stay in your network.
+
+## What runs where
+
+**Stays in your network**
+
+- Every request to the internal system. It's sent from the relay's machine.
+- Credentials you keep on the relay. Script.it stores only their names.
+- The requests and answers of calls made by sandboxes that run on the relay.
+
+**Passes through Script.it**
+
+- The requests and answers of calls made from Script.it's cloud: scripts in cloud sandboxes, triggers, and agents in cloud sessions.
+- Credentials you keep in Script.it. They're stored encrypted, and each call carries them encrypted so that only your relay's machine can read them.
+- An authorization and an outcome record for each call, so permissions, integration policies, and auditing work the same for every route.
+
+## What can go through a relay
+
+| Integration | Through a relay |
+|---|---|
+| [Custom integrations](/integrations/custom-integrations), in every auth mode | Yes. The relay makes the calls, OAuth sign-in exchanges, token refreshes, and service-account token requests. |
+| [MCP servers](/integrations/mcp-servers) you add | Yes, including sign-in and client registration. |
+| Catalog integrations you connect with an API key or a username and password | Yes. |
+| Google Cloud with a service account, Shopify, and your own Telegram, Slack, or Microsoft Teams bot | Yes, including token requests and webhook registration. |
+| Catalog OAuth integrations you connect with your own OAuth app | Yes, including sign-in and token refresh. |
+| Integrations you sign in to with Script.it's OAuth app, such as GitHub, Slack, Notion, HubSpot, and Google | The relay makes the calls. Sign-in and token refresh stay with Script.it, because they use Script.it's app secret. |
+| [Linked messaging accounts](/integrations/messaging-accounts), and other integrations a Script.it partner connects for you | No. The partner's servers make those requests. To route one, add it as a custom integration with your own credentials. |
+| Script.it's own services, such as the model gateway and web search | No. They run on Script.it's accounts. |
+
+The catalog's GitHub, Jira, and Salesforce integrations call the public cloud services. To reach a self-hosted edition, such as GitHub Enterprise Server or Jira Data Center, add it as a custom integration.
+
+## What you need
+
+- **A Linux machine in your network** with Docker installed. Routing integrations takes 1 CPU and 1 GB of memory. To also run sandboxes on it, see [What you need](/self-hosted-compute#what-you-need) for self-hosted sandboxes.
+- **Outbound HTTPS** on port 443 to Script.it. No inbound rules and no public IP.
+- **A proxy setting, if you use one.** If your network sends outbound traffic through a proxy or inspects TLS, set `proxy`, `no_proxy`, and `ca_bundle` in `config.yaml`.
+- **Permission to set up the relay.** Adding a relay and choosing relay secrets on a connection take the **Manage self-hosted sandboxes** permission. Owners and Admins have it by default.
+
+Creating an integration that sends from the relay takes the same permission as any custom integration: **Connect and manage integrations**, which every role has by default. Agents you work with can create one too.
+
+## Set up the relay
+
+<Steps>
+  <Step title="Open Relay">
+    Go to **Settings → Organization** and expand **Relay**.
+  </Step>
+  <Step title="Add the relay">
+    Enter a **Relay name**. Under **What should this relay do?**, check **Route integrations through this relay**. Check **Run sandboxes on this relay** as well if you want your sandboxes on the machine too. Click **Add relay**.
+  </Step>
+  <Step title="Run the install command on your machine">
+    Click **Copy** and run the command on the Linux machine. It works once, for the next 60 minutes. If it expires, click **New install command**.
+
+    A relay that only routes integrations runs without access to Docker. It can't start containers on the machine.
+  </Step>
+  <Step title="List the hosts it may call">
+    Add each host your integrations call to `/etc/scriptit-relay/config.yaml`. See [List the hosts](#list-the-hosts-the-relay-may-call).
+  </Step>
+</Steps>
+
+You can change what the relay does later. Both jobs switch on and off on the **Relay** page.
+
+## List the hosts the relay may call
+
+The relay calls only the hosts listed under `integration_hosts` in `/etc/scriptit-relay/config.yaml`. The list starts empty.
+
+```yaml /etc/scriptit-relay/config.yaml
+integration_hosts:
+  - inventory.corp.example
+  - host: jira.corp.example
+    secrets: [JIRA_TOKEN]
+  - host: "*.svc.corp.example"
+  - host: build.corp.example
+    ports: [8443]
+  - host: 10.20.0.0/16
+ca_bundle: /etc/scriptit-relay/corp-ca.pem
+```
+
+An entry is a host name on its own, or a mapping with `host` and, optionally, `ports` and `secrets`:
+
+- **An exact name**, such as `jira.corp.example`, matches that name only. Its subdomains need their own entries.
+- **A wildcard**, such as `*.svc.corp.example`, matches every name under `svc.corp.example`, at any depth. It doesn't match `svc.corp.example` itself.
+- **An IP address or range**, such as `10.20.0.0/16`, matches that address and any name that resolves into it.
+- **`ports`** lists the ports allowed. Without it, only port 443 is allowed.
+- **`secrets`** lists the [relay secrets](#keep-credentials-on-the-relay) that host receives.
+
+Names match without regard to case. Public hosts need an entry too. If you route a catalog integration such as GitHub, list `api.github.com`.
+
+The relay calls `https://` addresses only. If your internal services use certificates from your own certificate authority, point `ca_bundle` at it.
+
+The relay reads `config.yaml` again within a few seconds of a change, with no restart. If the file doesn't parse, the last list that did stays in effect, and the **Relay** page shows the error.
+
+## Keep credentials on the relay
+
+When you connect an integration that sends from the relay, you choose where its credentials live:
+
+- **In Script.it**, the default. You type them in, and Script.it stores them encrypted.
+- **On the relay.** The values stay in a file or a secret store on your machine. Script.it stores only their names. These are **relay secrets**.
+
+To set up relay secrets, point `integration_secrets` at a file or an AWS Secrets Manager secret:
+
+```yaml /etc/scriptit-relay/config.yaml
+integration_secrets:
+  file: /etc/scriptit-relay/integration-secrets.env
+  # or resolve from your own secret store:
+  # aws_secrets_manager: arn:aws:secretsmanager:us-east-1:...:secret:scriptit/integrations
+```
+
+The file holds one `NAME=value` per line. A Secrets Manager secret holds a JSON object of names and values. A changed value applies on the next call.
+
+A relay secret goes only to the hosts that list it under `secrets`. A wildcard or range entry gives its secrets to every host it matches.
+
+When you connect, choose **Keep credentials → On the relay**, then pick the relay secret for each credential field. The list shows the secrets the host list gives that host. Choosing relay secrets takes the **Manage self-hosted sandboxes** permission.
+
+For an OAuth integration, the client secret can stay on the relay too. When you create or edit the integration, choose **On the relay** next to the client secret, and enter the relay secret's name.
+
+## Route an integration through the relay
+
+### A custom integration or MCP server
+
+In **Settings → Integrations**, click **Custom** or **Add MCP**. Fill in the integration as usual, and set **Send requests from** to your relay.
+
+Script.it asks the relay to reach the address, and shows what it found. For example, "Office relay reaches jira.corp.example:443, certificate trusted." If the host isn't listed yet, it shows the line to add to `config.yaml`. You can create the integration first and list the host afterward.
+
+### A catalog integration
+
+When you connect a catalog integration that can go through a relay, the connect dialog shows **Send requests from**. The choice belongs to that connection.
+
+### Signing in with OAuth
+
+The provider's sign-in page opens in your browser, so your browser has to reach it. For an internal identity provider, connect from your company network or VPN. The relay then makes the token requests.
+
+### With the agent
+
+You can ask the agent to set it up. It finds your relay, checks each address from the relay, and creates the integration with the relay as its route. You enter or choose the credentials yourself in the connect dialog. The agent never asks for them in chat.
+
+An agent in a sandbox that runs on the relay can reach the internal API directly. That helps it explore the API before it creates the integration.
+
+## Call it from a script
+
+A relay integration is called like any other. The script names the integration, and the route and credentials stay with Script.it and the relay:
+
+```python
+response = ctx.http(
+    "https://inventory.corp.example/v1/items",
+    "inventory",
+    params={"sku": "A-104"},
+)
+response.raise_for_status()
+items = response.json()
+```
+
+The relay doesn't follow redirects. A `3xx` answer comes back to the script as it is.
+
+## Change where an integration sends from
+
+When an editor changes a shared custom integration's **Send requests from**, their own connection follows at once.
+
+Every other member's connection waits. Its owner sees **Confirm route** next to it in **Settings → Integrations**, and their credentials go the new way only after they click it. Until then, calls through that connection fail with `connection_route_changed`. The edit dialog tells the editor how many connections are waiting.
+
+## Receive webhooks from internal systems
+
+A [webhook trigger](/triggers/webhook) receives requests at Script.it's public address. If an internal system can't reach the internet, it can send to the relay instead.
+
+First, add a listener port to `config.yaml`:
+
+```yaml /etc/scriptit-relay/config.yaml
+webhook_listener:
+  port: 8088
+```
+
+Then run the installer with `--restart`, so the relay publishes the port:
+
+```bash
+curl -fsSL https://api.script.it/api/v1/relays/install.sh | sudo sh -s -- --restart
+```
+
+Finally, point the internal system at the relay. Take the trigger's **Webhook URL**, `https://api.script.it/api/webhooks/<token>`, and send to `http://<relay machine>:8088/hooks/<token>` instead.
+
+The relay accepts `POST` only, with a body of up to 5 MB. It forwards each request over HTTPS to the trigger's webhook URL, headers and body unchanged, and returns the trigger's answer to the sender. Signature checks and rate limits work as they do for any webhook.
+
+Your machine's firewall decides who can reach the port.
+
+## Manage the relay
+
+**Settings → Organization → Relay** shows:
+
+- **Integration routing**: on or off. Turning it off pauses every integration that sends from the relay. Their settings stay, and their calls fail with `relay_unavailable` until you turn it back on.
+- **Hosts**: the host list the relay last reported, with the relay secrets each host receives, and any error in `config.yaml`.
+- **Relay secrets**: the names the relay found. Never their values.
+- **Integrations through this relay**.
+- **Last 24 hours**: the relay's calls, and when it last refused one.
+
+In **Settings → Integrations**, integrations and connections that send from the relay are marked **Via** and the relay's name. The mark also shows when the relay is offline or paused.
+
+The relay and its gateway update themselves. Once an hour, the machine checks for a new release and installs it. To update right away, run the installer with `--update`. To turn automatic updates off, run it with `--no-auto-update`. While the relay runs an older release, the **Relay** page says so and shows the command that updates it.
+
+To remove the relay, first set each integration that sends from it to **Script.it cloud**, or delete it. Then click **Remove relay**.
+
+## When a call fails
+
+A failed call names the relay, a `code`, and a `delivery` value:
+
+- `not_sent`: the system never received the request. It's safe to try again.
+- `unknown`: the request may have reached the system. Check before you repeat a change.
+- `answered`: the system answered. Its answer comes back as it is.
+
+| `code` | What happened | What to do |
+|---|---|---|
+| `relay_unavailable` | The relay is offline, or integration routing is paused. | Wait for the relay to reconnect, or turn **Integration routing** back on. |
+| `relay_host_refused` | The host isn't in the relay's host list, or it resolves to an address the relay doesn't call. | Add the host to `integration_hosts`. |
+| `relay_secret_unavailable` | A relay secret is missing on the machine, or isn't given to that host. | Set the secret, and list it on the host's entry. The error names the secret. |
+| `relay_secret_rejected` | The provider refused a credential taken from a relay secret. | Fix the secret's value on the machine. The error names the secret. |
+| `relay_updating` | The relay runs an older release than the call needs. | Wait and try again. The relay updates itself within the hour. |
+| `connection_route_changed` | The integration's route changed after the connection's owner gave their credentials. | The owner clicks **Confirm route** in **Settings → Integrations**. |
+| `integration_no_answer` | The request went out and no answer came back. | Check the system before you repeat a change. |
+
+Script.it never sends a write a second time on its own. A request that may have reached the system, such as a `POST` that lost its answer, isn't retried automatically, and a trigger run that already sent one isn't run again.
+
+## Security
+
+- **Outbound only.** The relay connects out to Script.it. Nothing on your network has to accept connections from the internet.
+- **One request per authorization.** Script.it signs an authorization for each request, naming its method, address, and body. The relay's gateway uses each one once, and refuses a request that doesn't match it.
+- **Credentials only your machine can read.** Credentials kept in Script.it travel to the relay encrypted to a key that exists only on your machine.
+- **Relay secrets stay on your machine.** Script.it sees their names, never their values.
+- **Your host list decides.** The relay calls only the hosts you list, on the ports you list, and gives each relay secret only to the hosts that list it.
