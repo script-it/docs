@@ -25,7 +25,7 @@ Each integration has a **Send requests from** setting: **Script.it cloud**, or y
 3. The relay adds the credentials and sends the request from your machine.
 4. The answer comes back to the script.
 
-A relay can also [run your organization's sandboxes](/self-hosted-compute). A script in a sandbox on the relay calls a relay integration straight from the machine. Script.it authorizes the call and records its outcome, and the request and the answer stay in your network.
+A relay can also [run your organization's sandboxes](/self-hosted-compute). A script in a sandbox on the relay calls a relay integration straight from the machine. Script.it authorizes the call and records its outcome, and the request and the answer stay in your network. GitHub and Slack connections are the exception: Script.it checks their calls and answers, so those still pass through Script.it on their way to the relay.
 
 ## What runs where
 
@@ -33,7 +33,7 @@ A relay can also [run your organization's sandboxes](/self-hosted-compute). A sc
 
 - Every request to the internal system. It's sent from the relay's machine.
 - Credentials you keep on the relay. Script.it stores only their names.
-- The requests and answers of calls made by sandboxes that run on the relay.
+- The requests and answers of calls that sandboxes on the relay make, except through GitHub and Slack connections.
 
 **Passes through Script.it**
 
@@ -48,11 +48,12 @@ A relay can also [run your organization's sandboxes](/self-hosted-compute). A sc
 | [Custom integrations](/integrations/custom-integrations), in every auth mode | Yes. The relay makes the calls, OAuth sign-in exchanges, token refreshes, and service-account token requests. |
 | [MCP servers](/integrations/mcp-servers) you add | Yes, including sign-in and client registration. |
 | Catalog integrations you connect with an API key or a username and password | Yes. |
-| Google Cloud with a service account, Shopify, and your own Telegram, Slack, or Microsoft Teams bot | Yes, including token requests and webhook registration. |
+| Google Cloud with a service account, Shopify, and your own Telegram or Slack bot | Yes, including token requests and webhook registration. |
 | Catalog OAuth integrations you connect with your own OAuth app | Yes, including sign-in and token refresh. |
 | Integrations you sign in to with Script.it's OAuth app, such as GitHub, Slack, Notion, HubSpot, and Google | The relay makes the calls. Sign-in and token refresh stay with Script.it, because they use Script.it's app secret. |
 | [Linked messaging accounts](/integrations/messaging-accounts), and other integrations a Script.it partner connects for you | No. The partner's servers make those requests. To route one, add it as a custom integration with your own credentials. |
 | Script.it's own services, such as the model gateway and web search | No. They run on Script.it's accounts. |
+| Microsoft Teams bots | No. Their messages go through Script.it's Teams service. |
 
 The catalog's GitHub, Jira, and Salesforce integrations call the public cloud services. To reach a self-hosted edition, such as GitHub Enterprise Server or Jira Data Center, add it as a custom integration.
 
@@ -203,9 +204,14 @@ curl -fsSL https://api.script.it/api/v1/relays/install.sh | sudo sh -s -- --rest
 
 Finally, point the internal system at the relay. Take the trigger's **Webhook URL**, `https://api.script.it/api/webhooks/<token>`, and send to `http://<relay machine>:8088/hooks/<token>` instead.
 
-The relay accepts `POST` only, with a body of up to 5 MB. It forwards each request over HTTPS to the trigger's webhook URL, headers and body unchanged, and returns the trigger's answer to the sender. Signature checks and rate limits work as they do for any webhook.
+The relay accepts `POST` only, with a body of up to 5 MB. It forwards each request over HTTPS to the trigger's webhook URL with the same body and headers, apart from `Host` and connection headers such as `Connection`, and returns the trigger's answer to the sender. Signature checks work as they do for any webhook.
 
-Your machine's firewall decides who can reach the port.
+Script.it sees every request through the relay as coming from the relay machine's public address:
+
+- A trigger's [IP allowlist](/triggers/webhook#limiting-who-can-call-it) has to list that address. The internal system's own address never reaches Script.it.
+- Rate limits count per address, so every system that sends through one relay shares them.
+
+Docker publishes the port on all the machine's addresses, and published ports bypass host firewalls such as ufw. To limit who can reach the port, use the rules Docker describes in [Packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/), or keep the machine on a network that only your internal systems reach.
 
 ## Manage the relay
 
@@ -246,7 +252,7 @@ Script.it never sends a write a second time on its own. A request that may have 
 ## Security
 
 - **Outbound only.** The relay connects out to Script.it. Nothing on your network has to accept connections from the internet.
-- **One request per authorization.** Script.it signs an authorization for each request, naming its method, address, and body. The relay's gateway uses each one once, and refuses a request that doesn't match it.
+- **One request per authorization.** Script.it signs an authorization for each request, naming its method, address, headers, and body. The relay's gateway uses each one once, and refuses a request that doesn't match it.
 - **Credentials only your machine can read.** Credentials kept in Script.it travel to the relay encrypted to a key that exists only on your machine.
 - **Relay secrets stay on your machine.** Script.it sees their names, never their values.
 - **Your host list decides.** The relay calls only the hosts you list, on the ports you list, and gives each relay secret only to the hosts that list it.
