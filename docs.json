@@ -111,7 +111,8 @@
           "integrations/connecting",
           "integrations/custom-integrations",
           "integrations/mcp-servers",
-          "integrations/messaging-accounts"
+          "integrations/messaging-accounts",
+          "integrations/hubspot"
         ]
       },
       {

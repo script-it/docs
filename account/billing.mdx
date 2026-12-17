@@ -34,6 +34,8 @@ A new organization needs credits before anyone can use it. Choose a Pro package 
 
 Pro is billed monthly or yearly. Yearly billing saves 10%. Your credits still renew every month on a yearly plan — you get the package's monthly credits each month, not a year's worth at once.
 
+Package credits don't roll over. What's left at the end of the month expires, and the next month's credits replace it. Coupons and other granted credits keep their own expiry dates.
+
 ## Upgrade or change a package
 
 Owners and billing admins manage an organization's billing — in a custom role, that's the **Manage billing** permission. In Personal, you manage your own.
@@ -64,6 +66,8 @@ The app shows exactly what you'll be charged before you confirm. If a payment ne
 
 Use **Manage Billing** to update your payment method in Stripe's customer portal, and **View Invoices** for invoices and receipts. **Cancel Plan** cancels at the end of the billing period; you keep Pro until then.
 
+When a cancelled Pro period ends, the account moves to Free, with Free's credits. An organization on Free has no included credits, so its billable work stops until it has credits again. Scripts, workspaces, and connections stay as they are.
+
 <Tip>
   Script.it does not store your payment card details. Stripe handles checkout and payment methods.
 </Tip>
@@ -84,7 +88,7 @@ A coupon adds credits to your account. When you open a coupon link, Script.it sh
 
 ## Recurring integration credits
 
-Linking a personal [LinkedIn, WhatsApp, Telegram, or Instagram account](/integrations/messaging-accounts) as an integration costs **50 credits per linked account each month**. The connection dialog shows the cost before you connect, and you need enough credits for the first month to connect.
+Linking a personal [LinkedIn, WhatsApp, Telegram, Instagram, or Facebook Messenger account](/integrations/messaging-accounts) as an integration costs **50 credits per linked account each month**. The connection dialog shows the cost before you connect, and you need enough credits for the first month to connect.
 
 This fee is only for linking your own messaging accounts. Connecting Script.it's own channels — like **Agent WhatsApp** and **Agent Telegram**, which you use to reach your agent — has no monthly fee. See [WhatsApp](/channels/whatsapp) and [Telegram](/channels/telegram).
 
@@ -111,7 +115,7 @@ Billing and usage are separate: **Billing** manages the plan and payments, while
 
 ### Usage warnings
 
-When the account's credits, or your own cap, reach **75%** and then **90%**, a warning appears above the message box. You can dismiss each warning. At 100%, it tells you what's blocking you and what to do next.
+When the account's credits, or your own cap, reach **75%** and then **90%**, a warning appears above the message box. You can dismiss each warning. At **90%** of the account's credits, Script.it also emails the people who manage the account's billing, once per billing period. At 100%, it tells you what's blocking you and what to do next.
 
 ## Member usage caps
 

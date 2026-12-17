@@ -102,12 +102,23 @@ See [Integration policies](/governance/integration-policies) for both kinds of l
   When you share an OAuth or API-key connection, the people the workspace authorizes can make requests under your authorization at the upstream provider. Those requests may appear as you in the provider's logs or audit trail.
 </Warning>
 
+## Deleting a workspace
+
+An Editor can delete a workspace from **Settings → Sharing → Workspaces**. Deleting a workspace removes it for everyone:
+
+- Its scripts leave every member's environment.
+- Its memberships and pending invitations are deleted.
+- Connections shared into it are unshared. They stay with the people who own them.
+- Its workspace sessions are deleted, with their triggers and connections.
+
+A Private workspace can't be deleted.
+
 ## Accessing settings
 
 To manage workspaces, open **Settings → Sharing → Workspaces**. From there you can:
 
 - Create a workspace
-- Rename or delete a workspace
+- Rename or delete a workspace (see [Deleting a workspace](#deleting-a-workspace))
 - Move a workspace to another account (see [Move a workspace](/governance/admin-oversight#move-a-workspace-to-another-account))
 - Invite people or add an organization
 - Change a member's role

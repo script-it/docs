@@ -38,9 +38,11 @@ If the tool is already in the catalog, use the built-in integration. If the serv
 | **API Key** | Sends a key in a request header, the URL path, or a query parameter. | Where the key goes. See [Where the API key goes](#where-the-api-key-goes). | **API Key** |
 | **Bearer Token** | Sends `Authorization: Bearer <token>`. | Nothing extra. | **Bearer Token** |
 | **Basic Auth** | Sends a basic auth header. | Nothing extra. | **Username** and **Password** |
-| **Custom Headers** | Sends one or more headers, such as a key and a secret. | Each header's name and the label people see. | A value for each header |
+| **Custom Headers** | Sends one or more headers, such as a key and a secret. Header values support `{api_key}`, `{access_token}`, and `{definition.X}` placeholders filled from the connection or type. | Each header's name and the label people see. | A value for each header |
 | **OAuth2 (Auth Code)** | Opens the provider's sign-in page in the browser. | **Authorization URL**, **Token URL**, **Permissions (Scopes)**, **Client ID**, **Client Secret**, **Token endpoint authentication**, and **Use PKCE** | Their sign-in and consent at the provider |
 | **OAuth2 (Client Credentials)** | Uses server-to-server OAuth, with no sign-in page. | **Token URL**, **Permissions (Scopes)**, **Client ID**, **Client Secret**, and **Token endpoint authentication** | Nothing. Script.it gets a token for them. |
+| **Google Service Account** | Mints an access token from a Google service-account key. | **Permissions (Scopes)** (optional). | **Service Account JSON** (the service account's JSON key) |
+| **HMAC Signature** | Signs each request with a shared secret. | **Signature header**, **Timestamp header**, **Algorithm**, **Encoding**, **Signature prefix**, and **Signed payload**. | **Signing secret** |
 
 The OAuth client ID and secret belong to the type. Everyone who connects through the type uses the same OAuth app, and each person signs in with their own account. The client secret is encrypted at rest.
 

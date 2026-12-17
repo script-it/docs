@@ -15,7 +15,7 @@ Most of the time you work under **Full**. Pick a restricted profile when you wan
 | **Full** | The agent can edit any file and use all your integrations. It adds no restriction. It's the default, and it can't be edited. |
 | **Chat** | Reads every workspace and every platform record, and changes none. Writes only the session's own files. Has internet access and web search, and calls no other integration. |
 
-**Chat** is an ordinary profile file. You can edit it or delete it like any profile you create.
+**Chat** is an ordinary profile file. You can edit it, but you can't delete or rename it.
 
 A profile only narrows what you can do. It never grants more than your own access, and your organization's limits still apply on top. See [How access works](/governance/overview).
 
@@ -104,9 +104,9 @@ An [Agent](/scripts/agents) has its own permission, written in its `.agent.md` d
 
 So an Agent never gets more than whatever called it. A **Chat** session that calls an Agent with write access still can't write.
 
-## Triggers run under Full
+## Profiles for triggers
 
-A trigger names no profile. Its runs work under **Full**, with the authority and connections of the person who owns the trigger.
+A trigger's runs work under **Full** unless the trigger sets a profile, with the authority and connections of the person who owns the trigger. To set one, check **Set the session's permission profile** under the trigger's **Action** and pick the profile. It applies to each new session the trigger opens. A session the trigger reuses keeps its own profile.
 
 When a trigger handles input from people you don't control, such as incoming email or chat messages, have it run an [External Agent](/scripts/agents) with a restricted permission.
 

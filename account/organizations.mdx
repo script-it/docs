@@ -52,13 +52,22 @@ Use the account switcher in the sidebar or the Settings header:
 
 Script.it opens a new session after the switch and updates your workspace access.
 
+Each account has its own environment, with its own sessions, connections, and triggers. Switching accounts moves you into that account's environment.
+
 ## Create and manage an organization
 
 Open **Settings → Organization** to create an organization or manage one you belong to. An organization's **⋮** menu offers what your role allows: **Invite members**, **Change icon**, **Rename organization**, and, for the Owner, **Transfer ownership** and **Delete organization**.
 
 New organizations do not receive Personal free credits. To run billable actions, an organization must choose a credit plan. You can switch back to Personal at any time.
 
-The Owner can delete an organization only after its paid subscription has ended. Deleting it removes organization membership and inherited workspace access; it does not delete a workspace that still has another Editor.
+The Owner can delete an organization only after its paid subscription has ended. Deleting it:
+
+- Revokes every membership and pending invitation. Members who were working in the organization are switched to their Personal account.
+- Removes the organization's access to its workspaces. A workspace whose only Editor was the organization keeps you as its Editor.
+- Turns off every trigger in the organization.
+- Disconnects every connection in the organization.
+- Deletes the organization's publications.
+- Revokes its verified domains.
 
 ## Roles
 
