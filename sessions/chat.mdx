@@ -35,7 +35,7 @@ The message box at the bottom of the session is the composer. Its placeholder re
 | Paperclip (**Attach files**) | Attach files from your computer. |
 | Send | Sends the message. While the agent works, a **Stop generation** button sits next to it. |
 
-You can send another message while the agent is still working. To stop it, click **Stop generation**.
+You can send another message while the agent is still working. To stop it, click **Stop generation**. Stop ends the agent's turn, and the work of any subagents it started, and stops the commands they were running. What those commands printed before they stopped is kept.
 
 Above the composer, a row shows the **Working** indicator, chips for the scripts this session touched, and a folder button that opens [Session Files](/sessions/files).
 
@@ -62,7 +62,7 @@ You can also drag a script or session from the sidebar onto the session to refer
 
 ## Attach files
 
-Click **Attach files**, paste a file, or drag files anywhere onto the session. The composer shows **Drop to attach to your message** while you drag. Any file type works. Folders can't be attached; attach the files inside instead.
+Click **Attach files**, paste a file, or drag files anywhere onto the session. The composer shows **Drop to attach to your message** while you drag. Any file type works, up to 30 MB per file. Folders can't be attached; attach the files inside instead.
 
 Attached files are saved in the session's [Session Files](/sessions/files) when you send the message, so the agent and your scripts can use them.
 
@@ -142,6 +142,10 @@ Script.it saves a version of a script at the end of every agent turn that change
 - **Edit.** Click one of your earlier messages to edit it and send it again.
 
 Both are unavailable while the agent is working.
+
+## If your connection drops
+
+The agent runs in your environment, not in your browser. If you close the tab, lose network, or switch devices, the agent keeps working. When you come back, the session reconnects and shows everything the agent did while you were away.
 
 ## Read the agent's work
 

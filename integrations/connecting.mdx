@@ -9,7 +9,7 @@ Connecting an integration takes a few clicks. You authorize a tool from your acc
 Two other kinds of connection have their own pages:
 
 - **A remote MCP server**, added by its URL with **Add MCP**. See [MCP servers](/integrations/mcp-servers).
-- **Your personal LinkedIn, WhatsApp, Telegram, or Instagram account**, linked so scripts can read and send messages as you. See [Messaging accounts](/integrations/messaging-accounts).
+- **Your personal LinkedIn, WhatsApp, Telegram, Instagram, or Facebook Messenger account**, linked so scripts can read and send messages as you. See [Messaging accounts](/integrations/messaging-accounts).
 
 ## Connecting an integration
 
@@ -34,7 +34,7 @@ Two other kinds of connection have their own pages:
   </Step>
 </Steps>
 
-Linking a personal messaging account — your own LinkedIn, WhatsApp, Telegram, or Instagram — costs **50 credits per connected account each month**. Script.it shows this recurring cost before authorization. Your active account must have enough usable credits to connect; if it does not, the connection screen shows an upgrade or billing action instead. See [Messaging accounts](/integrations/messaging-accounts).
+Linking a personal messaging account — your own LinkedIn, WhatsApp, Telegram, Instagram, or Facebook Messenger — costs **50 credits per connected account each month**. Script.it shows this recurring cost before authorization. Your active account must have enough usable credits to connect; if it does not, the connection screen shows an upgrade or billing action instead. See [Messaging accounts](/integrations/messaging-accounts).
 
 This fee is only for linked personal accounts. **Agent WhatsApp**, **Agent Telegram**, and the other channels you use to reach your own agent have no connection fee. See [Reach your agent](/channels/overview).
 
@@ -56,7 +56,7 @@ Each connection shows a status badge:
 | **Reconnect** | The connection is missing permissions the integration now needs. |
 | **Invalid** or **Error** | The provider refused the credentials, or the connection failed. |
 
-To fix an expired connection, open its **⋮** menu and select **Reconnect**, then sign in again as the same account. Script.it restores the connection in place when it can, so its shares, editors, and triggers keep working. A sign-in as a different account is refused.
+A connection expires when the provider refuses to refresh its token, for example after you revoke Script.it's access at the provider. To fix an expired connection, open its **⋮** menu and select **Reconnect**, then sign in again as the same account. Script.it restores the connection in place when it can, so its shares, editors, and triggers keep working. A sign-in as a different account is refused.
 
 ## Who can do what with a connection
 
@@ -74,6 +74,15 @@ Using a connection and managing it are separate rights.
 - Organization admins can see and disconnect members' connections. See [Overseeing your organization](/governance/admin-oversight#manage-members-integrations).
 
 A custom integration type works the same way, with one difference: its editors can also delete it, because it holds no one's credentials.
+
+## Which connection is used
+
+When a script calls an integration, Script.it picks the connection automatically:
+
+1. Your own active connection wins.
+2. Otherwise, a connection shared with you through a workspace is used, when exactly one is reachable. When several are, the call fails as ambiguous.
+
+To choose a specific connection when several exist, pin one with `integration_account_id` in the script's `api_request` call. See [For developers](/developers/overview).
 
 ## Sharing a connection with a workspace
 
@@ -106,7 +115,7 @@ Every call through a shared connection is still checked against:
 
 See [Integration policies](/governance/integration-policies).
 
-Some connections can't be shared: Script.it's own built-in services, such as its model and web search, and the channels you use to reach your own agent — **Agent Email**, **Agent WhatsApp**, **Agent Telegram**, and **Teams Bot**. See [Reach your agent](/channels/overview).
+Some connections can't be shared: Script.it's own built-in services, such as its model and web search, and the channels you use to reach your own agent — **Agent Email**, **Agent WhatsApp**, **Agent Telegram**, **Agent Slack**, and **Teams Bot**. See [Reach your agent](/channels/overview).
 
 ## Sharing a custom integration type
 
@@ -136,6 +145,8 @@ To remove a tool's access to your account:
 Disconnecting an integration immediately revokes Script.it's access to that connected account. Any scripts that use that connection will fail if they try to call it after disconnection. To restore access, connect the integration again.
 
 Only the connection's owner can disconnect it. If the connection was shared with one or more workspaces, disconnecting it removes the underlying account for everyone. If you only want to stop one workspace from using it, remove the workspace share instead.
+
+When a connection's owner is removed from a workspace, their shares into that workspace are removed. The connection stays with its owner, but scripts in that workspace that relied on it start failing.
 
 ## Authorization types
 

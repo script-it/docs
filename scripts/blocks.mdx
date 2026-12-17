@@ -12,7 +12,7 @@ Every script is made up of blocks: the steps that run, in order, when the script
 |---|---|
 | **Code block** | Runs code to do a step: call an API, process a file, send a message. Most blocks are code blocks. |
 | **Agent block** | A code block that hands its step to an AI Agent with its own instructions and permission. See [Agents in scripts](/scripts/agents). |
-| **Block with nested blocks** | Runs the blocks inside it, once for each item in a list or in sequence. The nested blocks show inside its card. |
+| **Block with nested blocks** | Runs the blocks inside it: once for each item in a list, in sequence, only when a condition is met, with retries on failure, or after a wait. The nested blocks show inside its card. |
 | **Markdown** | Text that explains the script. It doesn't run. |
 | **Prompt** | A button inside Markdown text that sends a prompt to the agent. It doesn't run with the script. |
 
@@ -45,7 +45,7 @@ When a block has run, its outputs appear at the bottom of its card. A bar across
 
 - **Timeline.** The block's progress, step by step, with its log lines. Use it while the block runs and to find where a failure happened.
 - **File chips.** One chip for each file or folder the block wrote. Click a chip to show that file. Click a folder to open it.
-- **Annotate.** For JSON and CSV files, spreadsheets, and HTML pages: lets you click a value, a cell, or an element and comment on it.
+- **Annotate.** For JSON and CSV files, spreadsheets, HTML pages, and videos: lets you click a value, a cell, an element, or a moment in the video and comment on it.
 - **Open file in popup.** Opens the file in a larger view.
 
 When a block has run more than once in the session, a bar above lets you pick the run to show.

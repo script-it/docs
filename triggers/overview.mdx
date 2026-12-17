@@ -32,10 +32,12 @@ You can also create one yourself:
 1. In the sidebar, click the arrow next to **New session** (**More create options**) and choose **New Trigger**.
 2. Give it a **Name**.
 3. Under **Trigger**, choose **Schedule**, **Webhook**, or **On Event**. **On Event** opens a searchable list of every app event.
-4. Under **Action**, choose **Run Script**, pick the script, and fill in any inputs it needs.
+4. Under **Action**, pick the script, and fill in any inputs it needs.
 5. Click **Create Trigger**.
 
 Either way, the trigger starts working as soon as it's created.
+
+Under **Action**, **Set the session's permission profile** picks the [permission profile](/governance/permission-profiles) the trigger's sessions work under. Left off, a new session works under **Full** and a session the trigger reuses keeps its own profile.
 
 ## What a trigger does
 
@@ -44,6 +46,8 @@ A trigger runs a script. You choose which script, and optionally the input value
 When the trigger fires, the details of what happened are handed to your script, so it can act on them — the contents of the Slack message, the fields on the new Notion item, the body of the webhook request.
 
 Each run opens a session, and runs show up in your session history alongside sessions you started yourself.
+
+A trigger belongs to the account it was created in. It runs in that account's environment, uses that account's connections, and spends that account's credits, whichever account you have open when it fires.
 
 ## Advanced options
 

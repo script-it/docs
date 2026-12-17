@@ -142,7 +142,7 @@ To keep a public form from being abused, each visitor can submit up to 30 times 
 
 ## Limiting who can call it
 
-An **IP allowlist** on the trigger — individual addresses or CIDR ranges — refuses every request from anywhere else with `webhook_ip_not_allowed` (`403`), including a request whose address can't be determined. It applies on top of signatures and captchas, and it's the one protection left when signatures are off.
+An **IP allowlist** on the trigger — individual addresses or CIDR ranges — refuses every request from anywhere else with `webhook_ip_not_allowed` (`400`), including a request whose address can't be determined. It applies on top of signatures and captchas, and it's the one protection left when signatures are off.
 
 ### Turning signatures off
 
@@ -160,6 +160,25 @@ The request body is the trigger's payload: a JSON body as sent, a form body as i
 
 Runs appear in your session history like any other run, and in the trigger's run history on the script. See [Managing triggers](/triggers/managing).
 
+## Answering the caller
+
+By default a webhook answers `200` immediately and runs the script in the background. With **Wait for a response** on, the request is held until the script calls `ctx.respond(body, status)`, so the caller gets the script's answer as its HTTP response.
+
+```python
+order = find_order(ctx, inputs.order_id)
+ctx.respond({"status": order["status"], "eta": order["eta"]})
+# The caller has its answer; the script keeps running.
+notify_warehouse(ctx, order)
+```
+
+`body` is a string (sent as plain text) or a JSON-serializable value (sent as JSON), up to 256 KiB. `status` is an HTTP status from 200 to 599. A run can call `ctx.respond` up to 100 times per request. The first response is the caller's HTTP response, and the request's status URL serves every response.
+
+If the script takes longer than `response_wait_seconds` (default 30, up to 300), the caller gets `202` with a status URL. The caller can poll it, long-poll it with a `Prefer: wait` header, or read it as an event stream. A run that ends without calling `ctx.respond` answers `200 {"status": "succeeded"}`, or `500 {"status": "failed"}` when it failed.
+
+<Note>
+  **Wait for a response** works with the `scriptit` provider only. Webhooks from a provider, such as Stripe, Slack, or GitHub, are answered immediately.
+</Note>
+
 ## Settings reference
 
 A webhook trigger's settings are flat keys. In the app they're the trigger's settings; the agent sets them with `scriptit trigger create webhook --inputs '{…}'` and changes them with `scriptit trigger update <trigger_id> --inputs '{…}'`.
@@ -175,6 +194,8 @@ A webhook trigger's settings are flat keys. In the app they're the trigger's set
 | `browser_allowed_domains` | none | Domains whose pages may post, comma-separated; subdomains included. |
 | `notification_url` | none | The trigger's public URL, for providers that sign over it (Square, Trello, HubSpot). |
 | `verify_token` | generated | The token a provider's URL-verification handshake checks (WhatsApp). |
+| `wait_for_response` | `false` | Hold each request until the script calls `ctx.respond`. See [Answering the caller](#answering-the-caller). |
+| `response_wait_seconds` | `30` | How long a request waits for the script's response (0–300). Past it, the caller gets `202` with a status URL. |
 
 ## Managing webhook triggers
 
@@ -193,7 +214,7 @@ A webhook trigger's settings are flat keys. In the app they're the trigger's set
     Give it a **Name** that says where the calls will come from — "Stripe payment received", "Deploy finished" — and under **Trigger**, choose **Webhook**.
   </Step>
   <Step title="Choose the script">
-    Under **Action**, choose **Run Script** and pick the script the webhook should run.
+    Under **Action**, pick the script the webhook should run.
   </Step>
   <Step title="Create the trigger">
     Click **Create Trigger**. Script.it shows you the **Webhook URL** and the **Signing Secret**, with example code for sending a signed request. Copy them — you'll need them to set up the sending service.

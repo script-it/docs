@@ -39,7 +39,7 @@ You can also connect ahead of time from **Settings → Integrations**, or just a
     </Tip>
   </Step>
   <Step title="Choose the script">
-    Under **Action**, choose **Run Script**, pick the script, and fill in any inputs it needs.
+    Under **Action**, pick the script, and fill in any inputs it needs.
   </Step>
   <Step title="Create the trigger">
     Click **Create Trigger**. It starts watching straight away.
@@ -66,6 +66,7 @@ The events below are ready to use out of the box — nearly 100 across these app
 | Confluence | New page |
 | Discord | New message |
 | Dropbox | New file |
+| Facebook Messenger | New message, message edited, reaction added, reaction removed |
 | Freshdesk | New ticket |
 | GitHub | Pull request (opened, updated, merged, or closed), new pull request, PR merged, new push, new commit, new issue, new issue comment, new PR review comment, new release, new star, new fork |
 | GitLab | New issue, new merge request |
@@ -105,7 +106,7 @@ We add to this regularly, so the list in the app is always the current one — c
 
 ### Messages on your own accounts
 
-The LinkedIn, WhatsApp, Telegram, and Instagram events watch **your own** account, linked as an integration. A script can then react to a new message, an edited message, or a reaction — and, on LinkedIn, a new connection. Message events can be limited to messages that contain certain text, and reaction events to one reaction.
+The LinkedIn, WhatsApp, Telegram, Instagram, and Facebook Messenger events watch **your own** account, linked as an integration. A script can then react to a new message, an edited message, or a reaction — and, on LinkedIn, a new connection. Message events can be limited to messages that contain certain text, and reaction events to one reaction.
 
 Linking one of these accounts costs credits each month. See [Messaging accounts](/integrations/messaging-accounts).
 
@@ -117,8 +118,8 @@ Linking one of these accounts costs credits each month. See [Messaging accounts]
 
 It depends on the app:
 
-- **Instantly** — apps that notify Script.it directly the moment something happens. Slack, Stripe events, GitHub pull request events and pushes, Linear, Jira, Trello, Asana, Zoom, Shopify orders, and the LinkedIn, WhatsApp, Telegram, and Instagram message events work this way.
-- **On a regular check** — for everything else, Script.it checks the app every 1–5 minutes, depending on the event, and runs your script when it finds something new. A trigger that has been quiet for a while checks less often, up to 15 minutes apart, and speeds up again after it fires.
+- **Instantly** — apps that notify Script.it directly the moment something happens. Slack, Stripe events, GitHub pull request events and pushes, Linear, Jira, Trello, Asana, Zoom, Shopify orders, and the LinkedIn, WhatsApp, Telegram, Instagram, and Facebook Messenger message events work this way.
+- **On a regular check** — for everything else, Script.it checks the app every 1–5 minutes, depending on the event, and runs your script when it finds something new. Each check that finds nothing doubles the gap until it reaches 15 minutes. The normal pace returns as soon as the trigger fires.
 
 While the script is open on your screen, its checking triggers run every minute, so you can test one and see it fire quickly. See [Checking right now](/triggers/managing#checking-right-now).
 

@@ -43,11 +43,11 @@ Expand a failed run to see a plain-English explanation, with the technical detai
 - **The run took too long and was stopped.**
 - **The run was blocked** — the trigger tried to do something it isn't allowed to.
 - **The run exceeded a trigger limit** — for example, it found far too many items at once. Open its session to see what it found.
-- **The trigger's source file couldn't be found** — the trigger was removed from the script but a copy is still switched on.
+- **The trigger's source file couldn't be found** — the trigger was removed from the script but a copy is still switched on. Script.it switches that copy off.
 
 A failed run also offers to ask the agent to fix it, or you can ask in chat: *"Why is my Notion trigger failing?"*
 
-A single failure isn't unusual — services have blips. When a run fails because of a problem on Script.it's side, it's retried automatically after 1 minute, then 5 minutes, 15 minutes, and 1 hour before it counts as failed.
+A single failure isn't unusual — services have blips. When a run fails because of a problem on Script.it's side, it's retried automatically after 1 minute, then 5 minutes, 15 minutes, and 1 hour before it counts as failed. A failure in your script counts as failed straight away.
 
 ## Triggers that pause themselves
 
@@ -74,6 +74,8 @@ The limit is per trigger, per hour:
 | Free | 100 |
 | Pro | 240 |
 
+When a trigger reaches the limit, Script.it pauses it and emails you. Events that arrive while it's paused are dropped.
+
 When you switch a paused trigger back on, the count starts fresh. If a trigger legitimately needs more, contact [support@script.it](mailto:support@script.it).
 
 ## Failure emails
@@ -97,6 +99,7 @@ Webhook triggers are worth an extra beat: deleting one permanently invalidates i
 - **Up to 1,000 triggers switched on per person.** Triggers that are switched off don't count, so you can keep as many as you like turned off.
 - **Schedules run at most every 30 minutes.** See [Schedule triggers](/triggers/schedule).
 - **App events that work by checking** check every 1–5 minutes, depending on the event. They ease off to at most every 15 minutes when nothing has happened for a while, and return to their normal pace after they fire. Events that arrive instantly aren't affected.
+- **Each event's details are at most 1 MiB**, and one check can find at most 100 events. A check past either limit fails with a trigger limit error.
 - **Runaway protection** pauses a trigger that fires more than 100 times an hour on Free, or 240 on Pro.
 
 ## Credits

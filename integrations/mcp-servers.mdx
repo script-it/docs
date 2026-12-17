@@ -72,6 +72,8 @@ Once the server is connected, the agent can use everything the server offers:
 
 The agent looks up what the server offers when it needs it, then calls tools the same way it calls any integration. Script.it adds your sign-in to each request. Scripts never hold your token.
 
+Each tool call has a 60-second timeout. If the server takes longer, the call fails.
+
 If a tool call fails partway, Script.it doesn't retry it automatically. A tool that changes data never runs twice by accident.
 
 Features where the server asks you a question mid-call, live subscriptions, and interactive MCP app views aren't supported.

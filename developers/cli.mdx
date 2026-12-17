@@ -66,6 +66,7 @@ Your password never reaches the CLI. It stores a refresh token in `~/.config/scr
 | `scriptit auth logout` | Forgets the stored sign-in on this machine |
 | `scriptit auth login --profile work` | Stores a sign-in under a named profile, so you can keep several side by side |
 | `scriptit auth use work` | Switches to a named profile |
+| `scriptit auth accounts` | Lists every account available under your sign-in |
 | `scriptit auth login --api-url https://<your-installation>` | Signs in to a self-hosted installation instead of Script.it's cloud. The CLI uses that installation's own sign-in and prints the link to approve |
 
 <Note>
@@ -105,9 +106,13 @@ scriptit logs <run-id>                # read what a run did
 scriptit trigger list                 # your schedules and event triggers
 scriptit integrations list            # the connections your scripts can use
 scriptit describe --concepts          # the full platform reference
+scriptit validate my-script           # check a script for errors
+scriptit migrate --all --workspace <id>  # update a workspace's scripts to the current layout
 ```
 
 `scriptit start` takes a script's name from `skills list` and finds it across your workspaces.
+
+`scriptit validate` checks a script's `SKILL.md`, its source files, and its permissions for errors. Add `--fix` to apply simple automatic corrections first, or `--strict` to fail on warnings too. `scriptit migrate` updates scripts to the current directory layout. Run it with `--dry-run` first to see what would change.
 
 ## Run shell commands
 
@@ -127,9 +132,19 @@ A session runs one command at a time; a second command waits for the first. Ther
 scriptit fs push ./report.csv /workspaces/<workspace-id>/assets/report.csv
 scriptit fs pull /workspaces/<workspace-id>/logs/run.log .
 scriptit fs read data_files/report/output.html
+scriptit fs write data_files/notes.txt "Some text"
 ```
 
 A relative path in the sandbox starts in the session's directory, the same place `exec` runs.
+
+## Check your environment
+
+```bash
+scriptit sandbox status                # print your environment's state
+scriptit sandbox wake                  # wake it without running a command
+```
+
+`sandbox status` prints your environment's state, such as `ready`, `resuming`, or `stopped`. `sandbox wake` wakes a sleeping environment so your next command runs without waiting.
 
 ## Which commands are which
 

@@ -69,7 +69,7 @@ allow:
 
 A policy is a list of `allow` rules and, optionally, `deny` rules. A request is allowed when an allow rule matches it and no deny rule does.
 
-- Every rule names its integration under `resource`. A connection's or a type's policy names only the integration it's stored on.
+- Every rule names its integration under `resource`: one integration by name, `"*"` for every integration, or `{except: [...]}` for every integration except the listed ones. A connection's or a type's policy names only the integration it's stored on.
 - Every allow rule needs a `description` in plain English, written for the people the policy affects.
 - `call: "*"` allows every request. Otherwise `call` is a list of request entries, and a request is allowed when every condition of one entry matches.
 - A deny rule refuses every call to its integration.
@@ -124,7 +124,7 @@ This policy blocks the payroll integration, lets HubSpot read only, and leaves e
 - They never apply to the Owner, a Personal account, or a guest.
 
 <Warning>
-  Script.it's own model and web search reach your scripts as integrations. A policy that leaves them out stops scripts' model calls or web search. The editor warns you when that happens. The agent's own model isn't affected.
+  Script.it's own model, web search, and social data gateways reach your scripts as integrations named `llm-gateway`, `web-search-gateway`, and `social-media-gateway`. A policy that leaves them out stops scripts' model calls, web search, or social data access. The editor warns you when that happens. The agent's own model isn't affected.
 </Warning>
 
 ## When a policy refuses a call
