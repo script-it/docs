@@ -125,6 +125,7 @@
           "governance/permission-profiles",
           "governance/admin-oversight",
           "governance/sso",
+          "self-hosted-compute",
           "account/security"
         ]
       },
